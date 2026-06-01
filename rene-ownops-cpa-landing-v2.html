@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>OwnOps™ for CPA Firms | Build Your India Accounting Team | Rene</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --teal:        #009B93;
+  --teal-dk:     #007A73;
+  --teal-lt:     #00C4BA;
+  --teal-pale:   #E6F5F4;
+  --teal-pale2:  #F0FAF9;
+  --navy:        #0F2137;
+  --navy-mid:    #1A3352;
+  --text:        #1E293B;
+  --text-body:   #475569;
+  --text-muted:  #94A3B8;
+  --bg-light:    #F8FAFB;
+  --bg-white:    #FFFFFF;
+  --border:      #E2E8F0;
+  --border-teal: rgba(0,155,147,0.2);
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: var(--bg-white); -webkit-font-smoothing: antialiased; line-height: 1.7; }
+
+/* ── NAV ─────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6%;
+  height: 72px;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-mark {
+  width: 36px; height: 36px; background: var(--teal); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-logo-text { font-size: 1.1rem; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
+.nav-logo-text span { color: var(--teal); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-size: 0.85rem; font-weight: 500; color: var(--text-body); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--teal); }
+.nav-cta {
+  background: var(--teal); color: #fff;
+  padding: 0.6rem 1.5rem; border-radius: 6px;
+  font-size: 0.85rem; font-weight: 600; text-decoration: none;
+  transition: background 0.2s, transform 0.15s; white-space: nowrap;
+}
+.nav-cta:hover { background: var(--teal-dk); transform: translateY(-1px); }
+
+/* ── HERO ─────────────────────────────── */
+.hero {
+  min-height: 100vh; background: var(--navy);
+  display: flex; align-items: center;
+  padding: 100px 6% 60px;
+  position: relative; overflow: hidden;
+}
+.hero-dots {
+  position: absolute; inset: 0; opacity: 0.06;
+  background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.hero-glow {
+  position: absolute; top: -200px; right: -100px;
+  width: 700px; height: 700px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,155,147,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; width: 100%; max-width: 1200px; margin: 0 auto; position: relative; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(0,155,147,0.15); border: 1px solid rgba(0,155,147,0.35);
+  border-radius: 20px; padding: 0.35rem 1rem;
+  font-size: 0.75rem; font-weight: 600; color: var(--teal-lt);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.hero-badge::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--teal-lt); animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+.hero h1 { font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 800; color: #fff; line-height: 1.1; margin-bottom: 1.25rem; letter-spacing: -0.02em; }
+.hero h1 .accent { color: var(--teal-lt); }
+.hero-sub { font-size: 1rem; color: #94A3B8; line-height: 1.8; margin-bottom: 2rem; max-width: 500px; }
+.hero-sub strong { color: #CBD5E1; font-weight: 500; }
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.btn-teal { background: var(--teal); color: #fff; padding: 0.85rem 2rem; border-radius: 6px; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: background 0.2s, transform 0.15s; display: inline-flex; align-items: center; gap: 0.4rem; }
+.btn-teal:hover { background: var(--teal-dk); transform: translateY(-2px); }
+.btn-outline { background: transparent; border: 1.5px solid rgba(255,255,255,0.2); color: #CBD5E1; padding: 0.85rem 2rem; border-radius: 6px; font-size: 0.9rem; font-weight: 500; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+.btn-outline:hover { border-color: var(--teal); color: var(--teal-lt); }
+.hero-stats { display: flex; gap: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); }
+.hstat-num { font-size: 1.8rem; font-weight: 800; color: var(--teal-lt); line-height: 1; }
+.hstat-lbl { font-size: 0.72rem; color: #64748B; margin-top: 4px; line-height: 1.3; }
+
+/* ── TRUST BAR ─────────────────────────── */
+.trust-bar { background: var(--teal-pale2); border-bottom: 1px solid var(--border-teal); padding: 1.2rem 6%; }
+.trust-inner { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; }
+.trust-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-dk); white-space: nowrap; }
+.trust-divider { width: 1px; height: 18px; background: var(--border-teal); }
+.trust-items { display: flex; flex-wrap: wrap; gap: 1rem; }
+.trust-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--text-body); font-weight: 500; }
+.trust-item svg { color: var(--teal); }
+
+/* ── SHARED SECTION STYLES ─────────────── */
+section { padding: 5rem 6%; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); background: var(--teal-pale); padding: 0.3rem 0.8rem; border-radius: 4px; margin-bottom: 1rem; }
+h2.section-title { font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 800; color: var(--navy); line-height: 1.15; margin-bottom: 1rem; letter-spacing: -0.02em; }
+h2.section-title .accent { color: var(--teal); }
+.section-sub { font-size: 1rem; color: var(--text-body); max-width: 560px; line-height: 1.8; }
+.section-center { text-align: center; }
+.section-center .section-sub { margin: 0 auto; }
+
+/* ── PROBLEM ─────────────────────────────── */
+.problem-sec { background: var(--bg-white); }
+.prob-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3.5rem; }
+.prob-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+.prob-item { display: flex; gap: 1rem; align-items: flex-start; padding: 1.2rem 0; border-bottom: 1px solid var(--border); }
+.prob-item:first-child { border-top: 1px solid var(--border); }
+.prob-icon-wrap { width: 38px; height: 38px; min-width: 38px; border-radius: 8px; background: #FEF2F2; display: flex; align-items: center; justify-content: center; }
+.prob-item-title { font-size: 0.9rem; font-weight: 700; color: var(--text); margin-bottom: 0.2rem; }
+.prob-item-text { font-size: 0.84rem; color: var(--text-body); line-height: 1.65; }
+.prob-callout { background: var(--navy); border-radius: 16px; padding: 2.5rem; color: #CBD5E1; font-size: 0.95rem; line-height: 1.8; }
+.prob-callout blockquote { font-size: 1.25rem; font-weight: 600; color: #fff; line-height: 1.5; font-style: italic; margin-bottom: 1rem; }
+.prob-callout cite { font-size: 0.75rem; color: var(--teal-lt); font-style: normal; letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* ── OWNOPS DIFFERENCE ─────────────────── */
+.diff-sec { background: var(--bg-light); }
+.diff-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3.5rem; }
+.diff-table-wrap { overflow-x: auto; }
+table.diff-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+table.diff-table thead th { padding: 0.85rem 1.25rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+table.diff-table thead th:first-child { text-align: left; color: var(--text-muted); width: 30%; }
+table.diff-table thead th.th-old { background: #F1F5F9; color: var(--text-muted); border-radius: 8px 8px 0 0; text-align: center; }
+table.diff-table thead th.th-new { background: var(--teal); color: #fff; border-radius: 8px 8px 0 0; text-align: center; }
+table.diff-table tbody td { padding: 0.85rem 1.25rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+table.diff-table tbody td:first-child { font-weight: 600; font-size: 0.8rem; color: var(--text); }
+table.diff-table tbody td.td-old { background: #FAFAFA; color: var(--text-muted); font-size: 0.82rem; text-align: center; }
+table.diff-table tbody td.td-new { background: var(--teal-pale2); color: var(--teal-dk); font-size: 0.82rem; font-weight: 600; text-align: center; }
+.mark-x { color: #EF4444; font-size: 1rem; }
+.mark-check { color: var(--teal); font-size: 1rem; font-weight: 700; }
+
+/* ── BENEFITS / ECONOMICS ──────────────── */
+.econ-sec { background: var(--bg-white); }
+.benefits-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+.ben-card { border: 1.5px solid var(--border); border-radius: 14px; padding: 2rem; background: var(--bg-white); transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s; }
+.ben-card:hover { border-color: var(--teal); box-shadow: 0 8px 30px rgba(0,155,147,0.1); transform: translateY(-3px); }
+.ben-card-num { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; }
+.ben-icon-wrap { width: 52px; height: 52px; border-radius: 12px; background: var(--teal-pale); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+.ben-title { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+.ben-text { font-size: 0.84rem; color: var(--text-body); line-height: 1.7; }
+
+/* ── SERVICES ───────────────────────────── */
+.services-sec { background: var(--navy); }
+.services-sec .section-title { color: #fff; }
+.services-sec .section-sub { color: #94A3B8; }
+.svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+.svc-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.75rem; transition: background 0.25s, border-color 0.25s; }
+.svc-card:hover { background: rgba(0,155,147,0.1); border-color: rgba(0,155,147,0.35); }
+.svc-icon { width: 48px; height: 48px; border-radius: 10px; background: rgba(0,155,147,0.15); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; }
+.svc-title { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+.svc-text { font-size: 0.82rem; color: #94A3B8; line-height: 1.7; }
+.svc-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+.svc-tag { font-size: 0.7rem; font-weight: 600; color: var(--teal-lt); background: rgba(0,155,147,0.12); border: 1px solid rgba(0,155,147,0.2); padding: 0.2rem 0.6rem; border-radius: 4px; }
+
+/* ── WHAT CAN BE OFFSHORED ─────────────── */
+.offshore-sec { background: var(--bg-light); }
+.offshore-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.25rem; margin-top: 3rem; }
+.off-card { background: var(--bg-white); border: 1.5px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+.off-head { display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--teal-dk); margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid var(--teal-pale); }
+.off-list { list-style: none; }
+.off-list li { font-size: 0.82rem; color: var(--text-body); padding: 0.3rem 0; display: flex; align-items: flex-start; gap: 0.5rem; }
+.off-list li::before { content: '→'; color: var(--teal); font-size: 0.72rem; margin-top: 2px; flex-shrink: 0; }
+
+/* ── PROCESS ────────────────────────────── */
+.process-sec { background: var(--bg-white); }
+.process-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3.5rem; }
+.steps-list { display: flex; flex-direction: column; gap: 0; }
+.step-row { display: flex; gap: 1.25rem; align-items: flex-start; padding: 1.5rem 0; border-bottom: 1px solid var(--border); position: relative; }
+.step-row:first-child { padding-top: 0; }
+.step-bubble { width: 44px; height: 44px; min-width: 44px; border-radius: 50%; background: var(--teal-pale); border: 2px solid var(--teal); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 800; color: var(--teal-dk); }
+.step-title { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; }
+.step-text { font-size: 0.83rem; color: var(--text-body); line-height: 1.65; }
+
+/* ── SECURITY ───────────────────────────── */
+.security-sec { background: var(--teal-pale); }
+.sec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3.5rem; }
+.pillar-list { display: flex; flex-direction: column; gap: 1rem; }
+.pillar-card { background: var(--bg-white); border: 1px solid var(--border-teal); border-radius: 12px; padding: 1.25rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; }
+.pillar-ic { width: 40px; height: 40px; min-width: 40px; border-radius: 8px; background: var(--teal-pale); display: flex; align-items: center; justify-content: center; }
+.pillar-title { font-size: 0.88rem; font-weight: 700; color: var(--navy); margin-bottom: 0.25rem; }
+.pillar-text { font-size: 0.8rem; color: var(--text-body); line-height: 1.6; }
+
+/* ── FIT ────────────────────────────────── */
+.fit-sec { background: var(--bg-white); }
+.fit-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 3.5rem; }
+.fit-checks { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+.fit-checks li { display: flex; align-items: flex-start; gap: 0.85rem; font-size: 0.9rem; color: var(--text-body); }
+.ck-circle { width: 24px; height: 24px; min-width: 24px; border-radius: 50%; background: var(--teal-pale); display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+.fit-box { background: var(--navy); border-radius: 16px; padding: 2.5rem; }
+.fit-box-title { font-size: 1.4rem; font-weight: 800; color: #fff; line-height: 1.25; margin-bottom: 1rem; }
+.fit-box p { font-size: 0.88rem; color: #94A3B8; line-height: 1.8; margin-bottom: 1rem; }
+.fit-stats { display: flex; gap: 1.5rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+.fit-stat-num { font-size: 1.8rem; font-weight: 800; color: var(--teal-lt); line-height: 1; }
+.fit-stat-lbl { font-size: 0.7rem; color: #64748B; margin-top: 3px; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ── VALUES ─────────────────────────────── */
+.values-sec { background: var(--bg-light); }
+.values-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.25rem; margin-top: 3rem; }
+.val-card { background: var(--bg-white); border: 1.5px solid var(--border); border-radius: 12px; padding: 2rem 1.5rem; text-align: center; transition: border-color 0.25s; }
+.val-card:hover { border-color: var(--teal); }
+.val-icon { width: 60px; height: 60px; margin: 0 auto 1rem; }
+.val-title { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
+.val-text { font-size: 0.82rem; color: var(--text-body); line-height: 1.6; }
+
+/* ── CTA ────────────────────────────────── */
+.cta-sec {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+  padding: 7rem 6%; text-align: center; position: relative; overflow: hidden;
+}
+.cta-sec::before {
+  content: ''; position: absolute; inset: 0; opacity: 0.05;
+  background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.cta-inner { max-width: 700px; margin: 0 auto; position: relative; }
+.cta-inner h2 { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 800; color: #fff; line-height: 1.15; margin-bottom: 1rem; letter-spacing: -0.02em; }
+.cta-inner h2 .accent { color: var(--teal-lt); }
+.cta-inner p { font-size: 1rem; color: #94A3B8; line-height: 1.8; margin-bottom: 2.5rem; }
+.cta-form { display: flex; max-width: 480px; margin: 0 auto 1rem; border-radius: 8px; overflow: hidden; border: 1.5px solid rgba(255,255,255,0.15); }
+.cta-input { flex: 1; background: rgba(255,255,255,0.07); border: none; outline: none; padding: 0.85rem 1.25rem; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.88rem; }
+.cta-input::placeholder { color: #64748B; }
+.cta-btn { background: var(--teal); color: #fff; border: none; cursor: pointer; padding: 0.85rem 1.5rem; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.85rem; font-weight: 700; transition: background 0.2s; white-space: nowrap; }
+.cta-btn:hover { background: var(--teal-dk); }
+.cta-alt { font-size: 0.8rem; color: #64748B; }
+.cta-alt a { color: var(--teal-lt); text-decoration: none; }
+.cta-meta { display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap; margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.08); }
+.cta-meta-item { text-align: center; }
+.cta-meta-num { font-size: 1.6rem; font-weight: 800; color: var(--teal-lt); }
+.cta-meta-lbl { font-size: 0.72rem; color: #64748B; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 3px; }
+
+/* ── FOOTER ─────────────────────────────── */
+footer { background: #080F1C; padding: 2rem 6%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-top: 1px solid rgba(255,255,255,0.06); }
+.footer-logo { display: flex; align-items: center; gap: 8px; }
+.footer-logo-mark { width: 28px; height: 28px; background: var(--teal); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+.footer-logo-text { font-size: 0.95rem; font-weight: 700; color: #fff; }
+.footer-logo-text span { color: var(--teal-lt); }
+.footer-links { display: flex; gap: 1.5rem; list-style: none; }
+.footer-links a { font-size: 0.78rem; color: #64748B; text-decoration: none; }
+.footer-links a:hover { color: var(--teal-lt); }
+.footer-copy { font-size: 0.75rem; color: #4B5563; }
+
+/* ── REVEAL ─────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal.d1 { transition-delay: 0.1s; }
+.reveal.d2 { transition-delay: 0.2s; }
+.reveal.d3 { transition-delay: 0.3s; }
+.reveal.d4 { transition-delay: 0.4s; }
+
+/* ── RESPONSIVE ─────────────────────────── */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .prob-grid, .diff-layout, .process-layout, .sec-grid, .fit-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  .benefits-grid, .svc-grid { grid-template-columns: 1fr 1fr; }
+  .offshore-grid, .values-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  section { padding: 3.5rem 5%; }
+  .benefits-grid, .svc-grid, .offshore-grid, .values-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .hero-stats { flex-direction: column; gap: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M4 14L10 4L16 14H4Z" fill="white" opacity="0.9"/>
+        <path d="M7 14L10 9L13 14H7Z" fill="white" opacity="0.5"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">rene <span>OwnOps™</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#difference">OwnOps™</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#fit">Is It For You?</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Schedule Strategy Call →</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">Exclusively for US CPA Firms</div>
+      <h1>Stop Renting<br/>Offshore Talent.<br/><span class="accent">Start Owning It.</span></h1>
+      <p class="hero-sub">Your competitors are being pitched the same outsourcing model every week. There is a fundamentally different path — build a captive India accounting team that <strong>belongs to your firm.</strong> Your SOPs. Your culture. Your asset.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-teal">Schedule a Confidential Strategy Call →</a>
+        <a href="#difference" class="btn-outline">See How OwnOps™ Works</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hstat-num">60</div><div class="hstat-lbl">Day Go-Live<br/>Target</div></div>
+        <div style="width:1px;background:rgba(255,255,255,0.08)"></div>
+        <div><div class="hstat-num">20+</div><div class="hstat-lbl">Years Leadership<br/>Experience</div></div>
+        <div style="width:1px;background:rgba(255,255,255,0.08)"></div>
+        <div><div class="hstat-num">100%</div><div class="hstat-lbl">Dedicated to<br/>Your Firm</div></div>
+        <div style="width:1px;background:rgba(255,255,255,0.08)"></div>
+        <div><div class="hstat-num">E2E</div><div class="hstat-lbl">Setup &amp; Ops<br/>Managed</div></div>
+      </div>
+    </div>
+    <!-- HERO ILLUSTRATION: US–India connected team -->
+    <div class="hero-visual">
+      <svg viewBox="0 0 520 480" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:520px;">
+        <!-- Background circle -->
+        <circle cx="260" cy="240" r="200" fill="rgba(0,155,147,0.06)" stroke="rgba(0,155,147,0.12)" stroke-width="1" stroke-dasharray="6 4"/>
+        <circle cx="260" cy="240" r="140" fill="rgba(0,155,147,0.04)" stroke="rgba(0,155,147,0.08)" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <!-- US Office Building -->
+        <g transform="translate(60,140)">
+          <rect x="0" y="30" width="90" height="100" rx="4" fill="#1A3352" stroke="rgba(0,155,147,0.4)" stroke-width="1.5"/>
+          <rect x="10" y="0" width="70" height="35" rx="3" fill="#234870" stroke="rgba(0,155,147,0.3)" stroke-width="1"/>
+          <!-- windows -->
+          <rect x="12" y="42" width="16" height="12" rx="2" fill="rgba(0,196,186,0.35)"/>
+          <rect x="36" y="42" width="16" height="12" rx="2" fill="rgba(0,196,186,0.55)"/>
+          <rect x="60" y="42" width="16" height="12" rx="2" fill="rgba(0,196,186,0.35)"/>
+          <rect x="12" y="64" width="16" height="12" rx="2" fill="rgba(0,196,186,0.55)"/>
+          <rect x="36" y="64" width="16" height="12" rx="2" fill="rgba(0,196,186,0.35)"/>
+          <rect x="60" y="64" width="16" height="12" rx="2" fill="rgba(0,196,186,0.55)"/>
+          <rect x="12" y="86" width="16" height="12" rx="2" fill="rgba(0,196,186,0.35)"/>
+          <rect x="36" y="86" width="16" height="12" rx="2" fill="rgba(0,196,186,0.55)"/>
+          <rect x="60" y="86" width="16" height="12" rx="2" fill="rgba(0,196,186,0.35)"/>
+          <!-- door -->
+          <rect x="33" y="105" width="24" height="25" rx="2" fill="rgba(0,155,147,0.3)"/>
+          <!-- label -->
+          <text x="45" y="-8" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#94A3B8">US Firm</text>
+          <!-- US flag mini -->
+          <rect x="80" y="2" width="14" height="9" rx="1" fill="#B22234"/>
+          <rect x="80" y="5" width="14" height="3" rx="0" fill="white"/>
+        </g>
+
+        <!-- India Office Building -->
+        <g transform="translate(370,140)">
+          <rect x="0" y="30" width="90" height="100" rx="4" fill="#1A3352" stroke="rgba(0,155,147,0.4)" stroke-width="1.5"/>
+          <rect x="10" y="0" width="70" height="35" rx="3" fill="#234870" stroke="rgba(0,155,147,0.3)" stroke-width="1"/>
+          <!-- windows -->
+          <rect x="12" y="42" width="16" height="12" rx="2" fill="rgba(0,196,186,0.55)"/>
+          <rect x="36" y="42" width="16" height="12" rx="2" fill="rgba(0,196,186,0.35)"/>
+          <rect x="60" y="42" width="16" height="12" rx="2" fill="rgba(0,196,186,0.55)"/>
+          <rect x="12" y="64" width="16" height="12" rx="2" fill="rgba(0,196,186,0.35)"/>
+          <rect x="36" y="64" width="16" height="12" rx="2" fill="rgba(0,196,186,0.55)"/>
+          <rect x="60" y="64" width="16" height="12" rx="2" fill="rgba(0,196,186,0.35)"/>
+          <rect x="12" y="86" width="16" height="12" rx="2" fill="rgba(0,196,186,0.55)"/>
+          <rect x="36" y="86" width="16" height="12" rx="2" fill="rgba(0,196,186,0.35)"/>
+          <rect x="60" y="86" width="16" height="12" rx="2" fill="rgba(0,196,186,0.55)"/>
+          <rect x="33" y="105" width="24" height="25" rx="2" fill="rgba(0,155,147,0.3)"/>
+          <text x="45" y="-8" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#94A3B8">India Team</text>
+          <!-- India flag mini -->
+          <rect x="0" y="2" width="14" height="9" rx="1" fill="#FF9933"/>
+          <rect x="0" y="5" width="14" height="3" rx="0" fill="white"/>
+          <rect x="0" y="8" width="14" height="3" rx="0" fill="#138808"/>
+        </g>
+
+        <!-- Connection arcs -->
+        <path d="M155 200 Q260 100 370 200" stroke="url(#arcgrad)" stroke-width="2" fill="none" stroke-dasharray="6 4">
+          <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="2s" repeatCount="indefinite"/>
+        </path>
+        <path d="M155 230 Q260 330 370 230" stroke="url(#arcgrad2)" stroke-width="2" fill="none" stroke-dasharray="6 4">
+          <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="2.5s" repeatCount="indefinite"/>
+        </path>
+
+        <!-- Animated data packets -->
+        <circle r="4" fill="#00C4BA" opacity="0.9">
+          <animateMotion dur="3s" repeatCount="indefinite" path="M155 200 Q260 100 370 200"/>
+        </circle>
+        <circle r="3" fill="#00C4BA" opacity="0.6">
+          <animateMotion dur="4s" repeatCount="indefinite" begin="1s" path="M370 230 Q260 330 155 230"/>
+        </circle>
+
+        <!-- Center ownership badge -->
+        <g transform="translate(210,210)">
+          <rect x="0" y="0" width="100" height="60" rx="12" fill="rgba(0,155,147,0.9)"/>
+          <text x="50" y="22" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" font-weight="700" fill="white">YOUR TEAM</text>
+          <text x="50" y="38" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="rgba(255,255,255,0.75)">100% Dedicated</text>
+          <text x="50" y="52" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="rgba(255,255,255,0.75)">Your Culture</text>
+        </g>
+
+        <!-- People icons bottom -->
+        <g transform="translate(200,350)">
+          <!-- person 1 -->
+          <circle cx="20" cy="8" r="8" fill="rgba(0,155,147,0.3)" stroke="rgba(0,196,186,0.6)" stroke-width="1.5"/>
+          <path d="M6 28 Q20 18 34 28" stroke="rgba(0,196,186,0.6)" stroke-width="1.5" fill="rgba(0,155,147,0.15)"/>
+          <!-- person 2 -->
+          <circle cx="60" cy="8" r="8" fill="rgba(0,155,147,0.3)" stroke="rgba(0,196,186,0.6)" stroke-width="1.5"/>
+          <path d="M46 28 Q60 18 74 28" stroke="rgba(0,196,186,0.6)" stroke-width="1.5" fill="rgba(0,155,147,0.15)"/>
+          <!-- person 3 -->
+          <circle cx="100" cy="8" r="8" fill="rgba(0,155,147,0.3)" stroke="rgba(0,196,186,0.6)" stroke-width="1.5"/>
+          <path d="M86 28 Q100 18 114 28" stroke="rgba(0,196,186,0.6)" stroke-width="1.5" fill="rgba(0,155,147,0.15)"/>
+          <text x="57" y="50" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#64748B">Your Dedicated India Team</text>
+        </g>
+
+        <!-- Gradients -->
+        <defs>
+          <linearGradient id="arcgrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#00A99D" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#00C4BA" stop-opacity="0.9"/>
+          </linearGradient>
+          <linearGradient id="arcgrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#00C4BA" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#00A99D" stop-opacity="0.6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST BAR ══ -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <span class="trust-label">Solving</span>
+    <div class="trust-divider"></div>
+    <div class="trust-items">
+      <span class="trust-item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 4" stroke="#009B93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>CPA Talent Shortages</span>
+      <span class="trust-item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 4" stroke="#009B93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tax Season Capacity Gaps</span>
+      <span class="trust-item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 4" stroke="#009B93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Margin Compression</span>
+      <span class="trust-item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 4" stroke="#009B93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>CAS &amp; Advisory Growth</span>
+      <span class="trust-item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 4" stroke="#009B93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Vendor Dependency</span>
+      <span class="trust-item"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 4" stroke="#009B93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Firm Valuation &amp; M&amp;A Readiness</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PROBLEM ══ -->
+<section class="problem-sec" id="problem">
+  <div class="section-inner">
+    <div class="prob-grid">
+      <!-- Left: illustration + callout -->
+      <div>
+        <!-- SVG: Broken vendor chain illustration -->
+        <svg viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:420px;margin-bottom:2rem;" class="reveal">
+          <!-- Background card -->
+          <rect x="0" y="0" width="420" height="300" rx="16" fill="#F8FAFB" stroke="#E2E8F0" stroke-width="1"/>
+          <!-- Title -->
+          <text x="210" y="36" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="13" font-weight="700" fill="#1E293B">The Traditional Outsourcing Trap</text>
+
+          <!-- Your Firm box -->
+          <rect x="20" y="60" width="110" height="60" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+          <text x="75" y="86" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#1E3A8A">YOUR FIRM</text>
+          <text x="75" y="102" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#3B82F6">Managing Partner</text>
+
+          <!-- Vendor box (middle, problematic) -->
+          <rect x="155" y="55" width="110" height="70" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.5"/>
+          <text x="210" y="82" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#991B1B">VENDOR</text>
+          <text x="210" y="96" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="#DC2626">Shared Resources</text>
+          <text x="210" y="108" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="#DC2626">High Turnover</text>
+          <!-- Warning icon -->
+          <path d="M210 42 L217 55 L203 55 Z" fill="#EF4444" opacity="0.8"/>
+          <text x="210" y="53" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8" font-weight="700" fill="white">!</text>
+
+          <!-- Staff cloud -->
+          <rect x="290" y="60" width="110" height="60" rx="8" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+          <text x="345" y="84" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#5B21B6">SHARED POOL</text>
+          <text x="345" y="99" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="#7C3AED">Not yours</text>
+          <text x="345" y="113" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="#7C3AED">No loyalty</text>
+
+          <!-- Arrows with X marks -->
+          <path d="M130 90 L155 90" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+          <path d="M265 90 L290 90" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+          <!-- Problems row -->
+          <rect x="20" y="160" width="90" height="36" rx="6" fill="#FEF2F2"/>
+          <text x="65" y="180" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" font-weight="600" fill="#DC2626">High Turnover</text>
+          <text x="65" y="190" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="#EF4444">↑ Knowledge Loss</text>
+
+          <rect x="122" y="160" width="90" height="36" rx="6" fill="#FEF2F2"/>
+          <text x="167" y="180" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" font-weight="600" fill="#DC2626">No Visibility</text>
+          <text x="167" y="190" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="#EF4444">Limited Control</text>
+
+          <rect x="224" y="160" width="90" height="36" rx="6" fill="#FEF2F2"/>
+          <text x="269" y="180" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" font-weight="600" fill="#DC2626">Hidden Costs</text>
+          <text x="269" y="190" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="#EF4444">Escalating YoY</text>
+
+          <rect x="326" y="160" width="74" height="36" rx="6" fill="#FEF2F2"/>
+          <text x="363" y="180" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" font-weight="600" fill="#DC2626">No Asset</text>
+          <text x="363" y="190" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8" fill="#EF4444">Built nothing</text>
+
+          <!-- Bottom summary -->
+          <rect x="20" y="220" width="380" height="56" rx="10" fill="#0F2137"/>
+          <text x="210" y="245" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="white">After 5 years and significant spend...</text>
+          <text x="210" y="263" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" fill="#94A3B8">The vendor owns the knowledge. You own the dependency.</text>
+
+          <defs>
+            <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#94A3B8"/>
+            </marker>
+          </defs>
+        </svg>
+
+        <div class="prob-callout reveal d1">
+          <blockquote>"We weren't building a team. We were renting strangers who didn't know our clients, didn't understand our standards, and left the moment a better offer came along."</blockquote>
+          <cite>— Sentiment echoed by Managing Partners across hundreds of CPA firms</cite>
+        </div>
+      </div>
+
+      <!-- Right: section header + list -->
+      <div>
+        <div class="section-tag reveal">The Outsourcing Trap</div>
+        <h2 class="section-title reveal">Most CPA Firms Have Tried Offshore Staffing. <span class="accent">Most Regret It.</span></h2>
+        <p class="section-sub reveal">The traditional model wasn't designed to build your firm. It was designed to generate recurring vendor revenue. Here's what you've likely experienced.</p>
+        <ul class="prob-list" style="margin-top:2rem;">
+          <li class="prob-item reveal">
+            <div class="prob-icon-wrap"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2L11.5 7 17 7.8 13 11.7 13.9 17 9 14.3 4.1 17 5 11.7 1 7.8 6.5 7Z" fill="#EF4444" opacity="0.8"/></svg></div>
+            <div><div class="prob-item-title">Revolving Door of Staff</div><div class="prob-item-text">Vendor staff rotate between clients constantly. Institutional knowledge evaporates with every departure—and your firm pays to re-train each replacement.</div></div>
+          </li>
+          <li class="prob-item reveal d1">
+            <div class="prob-icon-wrap"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#EF4444" stroke-width="1.5"/><path d="M6 9h6M9 6v6" stroke="#EF4444" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <div><div class="prob-item-title">Zero Operational Control</div><div class="prob-item-text">You submit work. You wait. Priorities, workflows, and quality gates are invisible to you—because it's their team, not yours.</div></div>
+          </li>
+          <li class="prob-item reveal d2">
+            <div class="prob-icon-wrap"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 3v6l4 2" stroke="#EF4444" stroke-width="1.5" stroke-linecap="round"/><circle cx="9" cy="9" r="7" stroke="#EF4444" stroke-width="1.5"/></svg></div>
+            <div><div class="prob-item-title">Data Security Exposure</div><div class="prob-item-text">Client data, proprietary workflows, and firm processes sit on a shared vendor platform alongside their other clients' information.</div></div>
+          </li>
+          <li class="prob-item reveal d1">
+            <div class="prob-icon-wrap"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 15L15 3M3 3l12 12" stroke="#EF4444" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <div><div class="prob-item-title">Escalating, Opaque Costs</div><div class="prob-item-text">Pricing starts attractive. Year two brings increases. Tax-season surcharges arrive. After five years, you have a large spend and zero asset to show for it.</div></div>
+          </li>
+          <li class="prob-item reveal d2">
+            <div class="prob-icon-wrap"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 3L3 15h12L9 3Z" stroke="#EF4444" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 7v4M9 13v.5" stroke="#EF4444" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+            <div><div class="prob-item-title">Culture &amp; Standards Misalignment</div><div class="prob-item-text">Shared-pool staff don't internalize your quality benchmarks, client service ethos, or review standards—because they serve twelve firms simultaneously.</div></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OWNOPS DIFFERENCE ══ -->
+<section class="diff-sec" id="difference">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom:3.5rem;">
+      <div class="section-tag reveal">The OwnOps™ Difference</div>
+      <h2 class="section-title section-center reveal">Your Team. Your Processes. <span class="accent">Your Strategic Asset.</span></h2>
+      <p class="section-sub section-center reveal">OwnOps™ is a fundamentally different operating model. Rene helps you build, staff, and operate a captive offshore team in India — a team that belongs to your firm, embedded in your culture, accountable to your standards.</p>
+    </div>
+    <div class="diff-layout">
+      <!-- Illustration -->
+      <div class="reveal">
+        <svg viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:400px;">
+          <!-- Foundation layers - building blocks of ownership -->
+          <rect x="20" y="370" width="360" height="30" rx="6" fill="#0F2137" opacity="0.9"/>
+          <text x="200" y="390" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="700" fill="white">STRATEGIC FOUNDATION</text>
+
+          <!-- Layer 4: Infrastructure -->
+          <rect x="40" y="310" width="320" height="48" rx="8" fill="#009B93" opacity="0.15" stroke="#009B93" stroke-width="1.5"/>
+          <text x="200" y="332" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#007A73">INFRASTRUCTURE &amp; COMPLIANCE</text>
+          <text x="200" y="348" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#009B93">Legal Entity · Office · Technology · Security</text>
+
+          <!-- Layer 3: Team -->
+          <rect x="60" y="250" width="280" height="48" rx="8" fill="#009B93" opacity="0.25" stroke="#009B93" stroke-width="1.5"/>
+          <text x="200" y="272" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#007A73">YOUR DEDICATED TEAM</text>
+          <text x="200" y="288" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#009B93">Tax · Audit · CAS · Bookkeeping · Advisory Support</text>
+
+          <!-- Layer 2: Processes -->
+          <rect x="80" y="190" width="240" height="48" rx="8" fill="#009B93" opacity="0.4" stroke="#009B93" stroke-width="1.5"/>
+          <text x="200" y="212" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#007A73">YOUR PROCESSES &amp; STANDARDS</text>
+          <text x="200" y="228" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#005551">SOPs · Review Workflows · Quality KPIs</text>
+
+          <!-- Layer 1: Culture -->
+          <rect x="100" y="130" width="200" height="48" rx="8" fill="#009B93" opacity="0.6" stroke="#009B93" stroke-width="1.5"/>
+          <text x="200" y="152" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="white">YOUR FIRM CULTURE</text>
+          <text x="200" y="168" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="rgba(255,255,255,0.8)">Values · Standards · Identity</text>
+
+          <!-- Top: Ownership crown -->
+          <rect x="130" y="60" width="140" height="58" rx="10" fill="#009B93"/>
+          <text x="200" y="86" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="800" fill="white">OWNERSHIP</text>
+          <text x="200" y="104" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="rgba(255,255,255,0.85)">Your Entity. Your Asset.</text>
+
+          <!-- Arrows showing build-up -->
+          <path d="M200 118 L200 130" stroke="#009B93" stroke-width="2" marker-end="url(#tealArr)"/>
+          <path d="M200 178 L200 190" stroke="#009B93" stroke-width="2" marker-end="url(#tealArr)"/>
+          <path d="M200 238 L200 250" stroke="#009B93" stroke-width="2" marker-end="url(#tealArr)"/>
+          <path d="M200 298 L200 310" stroke="#009B93" stroke-width="2" marker-end="url(#tealArr)"/>
+          <path d="M200 358 L200 370" stroke="#009B93" stroke-width="2" marker-end="url(#tealArr)"/>
+
+          <!-- Rene label -->
+          <text x="200" y="30" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="11" font-weight="600" fill="#94A3B8">Rene builds and manages every layer</text>
+          <text x="200" y="45" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" fill="#64748B">You focus on your clients and growth</text>
+
+          <defs>
+            <marker id="tealArr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6 Z" fill="#009B93"/>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Table -->
+      <div class="diff-table-wrap reveal d1">
+        <table class="diff-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th class="th-old">Traditional Outsourcing</th>
+              <th class="th-new">OwnOps™ by Rene</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Resources</td><td class="td-old">Shared across clients</td><td class="td-new"><span class="mark-check">✓</span> 100% dedicated to you</td></tr>
+            <tr><td>Knowledge</td><td class="td-old"><span class="mark-x">✗</span> Vendor retains IP</td><td class="td-new"><span class="mark-check">✓</span> Your firm owns it</td></tr>
+            <tr><td>Processes</td><td class="td-old">Vendor's standards</td><td class="td-new"><span class="mark-check">✓</span> Your SOPs</td></tr>
+            <tr><td>Technology</td><td class="td-old">Shared environment</td><td class="td-new"><span class="mark-check">✓</span> Your tech stack</td></tr>
+            <tr><td>Visibility</td><td class="td-old">Limited &amp; curated</td><td class="td-new"><span class="mark-check">✓</span> Full transparency</td></tr>
+            <tr><td>Staff Loyalty</td><td class="td-old">Loyalty to vendor</td><td class="td-new"><span class="mark-check">✓</span> Your employees</td></tr>
+            <tr><td>Cost Model</td><td class="td-old">Opaque, escalating</td><td class="td-new"><span class="mark-check">✓</span> Full line visibility</td></tr>
+            <tr><td>Long-Term Value</td><td class="td-old"><span class="mark-x">✗</span> Zero asset built</td><td class="td-new"><span class="mark-check">✓</span> Captive team = asset</td></tr>
+            <tr><td>Scale Path</td><td class="td-old">Renegotiate &amp; restart</td><td class="td-new"><span class="mark-check">✓</span> 3 → 100+ same model</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ECONOMICS / BENEFITS ══ -->
+<section class="econ-sec">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom:0.5rem;">
+      <div class="section-tag reveal">The Business Case</div>
+      <h2 class="section-title section-center reveal">Firms Building India Operations Are Winning<br/>on <span class="accent">Every Metric That Matters.</span></h2>
+      <p class="section-sub section-center reveal" style="margin-top:1rem;">The accounting profession faces structural talent shortages, rising delivery costs, and compressed margins. OwnOps turns each of these headwinds into durable competitive advantages.</p>
+    </div>
+    <div class="benefits-grid" style="margin-top:3rem;">
+      <div class="ben-card reveal">
+        <div class="ben-card-num">01</div>
+        <div class="ben-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4v20M4 14h20" stroke="#009B93" stroke-width="2.5" stroke-linecap="round"/><circle cx="14" cy="14" r="11" stroke="#009B93" stroke-width="1.5"/></svg>
+        </div>
+        <div class="ben-title">Capacity Without Overhead Bloat</div>
+        <div class="ben-text">Support more clients without proportionally growing your US headcount. Your India team handles production work; senior US staff focus on client relationships and advisory.</div>
+      </div>
+      <div class="ben-card reveal d1">
+        <div class="ben-card-num">02</div>
+        <div class="ben-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M6 20L12 12L17 16L22 8" stroke="#009B93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 8h4v4" stroke="#009B93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="ben-title">Durable Margin Improvement</div>
+        <div class="ben-text">Reduce delivery cost per engagement while maintaining quality. Better margins translate directly into higher firm valuation multiples in today's active M&amp;A market.</div>
+      </div>
+      <div class="ben-card reveal d2">
+        <div class="ben-card-num">03</div>
+        <div class="ben-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4L18 12H26L20 17L22 25L14 20L6 25L8 17L2 12H10L14 4Z" stroke="#009B93" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="ben-title">CAS &amp; Advisory Growth</div>
+        <div class="ben-text">Free senior professionals from compliance production. Redirect their capacity toward high-value advisory engagements that command stronger billing rates and deepen client relationships.</div>
+      </div>
+      <div class="ben-card reveal">
+        <div class="ben-card-num">04</div>
+        <div class="ben-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="10" r="5" stroke="#009B93" stroke-width="1.5"/><path d="M5 24c0-5 4-8 9-8s9 3 9 8" stroke="#009B93" stroke-width="1.5" stroke-linecap="round"/><path d="M20 10c2 0 4 1.5 4 4s-2 4-4 4" stroke="#009B93" stroke-width="1.5"/></svg>
+        </div>
+        <div class="ben-title">Succession &amp; Talent Pipeline</div>
+        <div class="ben-text">Build a sustainable talent pipeline beyond US recruiting constraints. India produces 800,000+ accounting graduates annually — a deep pool of credentialed professionals.</div>
+      </div>
+      <div class="ben-card reveal d1">
+        <div class="ben-card-num">05</div>
+        <div class="ben-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4L16 8H24L18 12L20 18L14 14L8 18L10 12L4 8H12L14 4Z" fill="rgba(0,155,147,0.15)" stroke="#009B93" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="ben-title">Enterprise Value Accretion</div>
+        <div class="ben-text">A captive offshore operation is a genuine operational asset. In M&amp;A discussions, a scalable India team is a value driver—not a vendor dependency listed as a risk factor.</div>
+      </div>
+      <div class="ben-card reveal d2">
+        <div class="ben-card-num">06</div>
+        <div class="ben-icon-wrap">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="12" width="8" height="12" rx="2" fill="rgba(0,155,147,0.2)" stroke="#009B93" stroke-width="1.5"/><rect x="10" y="8" width="8" height="16" rx="2" fill="rgba(0,155,147,0.3)" stroke="#009B93" stroke-width="1.5"/><rect x="16" y="4" width="8" height="20" rx="2" fill="rgba(0,155,147,0.15)" stroke="#009B93" stroke-width="1.5"/></svg>
+        </div>
+        <div class="ben-title">Tax Season Surge Capacity</div>
+        <div class="ben-text">Scale into busy season without emergency contract renegotiations. Your India team already knows your clients, review standards, and quality expectations from day one.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section class="services-sec" id="services">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom:0;">
+      <div class="section-tag" style="background:rgba(0,155,147,0.2); color:var(--teal-lt);" class="reveal">What Rene Delivers</div>
+      <h2 class="section-title section-center reveal">End-to-End Build &amp; Operate.<br/><span class="accent">Nothing Left for You to Figure Out.</span></h2>
+      <p class="section-sub section-center reveal" style="margin-top:1rem;">Setting up a captive operation in India has historically required significant internal bandwidth. Rene eliminates that burden entirely — handling every workstream from incorporation to day-to-day operations management.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card reveal">
+        <div class="svc-icon"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 3L23 8V18L13 23L3 18V8L13 3Z" stroke="#00C4BA" stroke-width="1.5" stroke-linejoin="round"/><path d="M13 3v20M3 8l10 5 10-5" stroke="#00C4BA" stroke-width="1.5"/></svg></div>
+        <div class="svc-title">Offshore Strategy &amp; Operating Model</div>
+        <div class="svc-text">We work with your leadership to determine the right team structure, governance framework, KPI design, and capacity plan before a single hire is made.</div>
+        <div class="svc-tags"><span class="svc-tag">Capacity Planning</span><span class="svc-tag">Governance</span><span class="svc-tag">KPI Design</span></div>
+      </div>
+      <div class="svc-card reveal d1">
+        <div class="svc-icon"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 3L4 8v10l9 5 9-5V8L13 3Z" stroke="#00C4BA" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12l3 3 5-5" stroke="#00C4BA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="svc-title">Legal Entity Setup &amp; Compliance</div>
+        <div class="svc-text">Company incorporation, statutory registrations, and full compliance management — handled by our India-based specialists so your team never has to navigate Indian regulations.</div>
+        <div class="svc-tags"><span class="svc-tag">Incorporation</span><span class="svc-tag">Registrations</span><span class="svc-tag">Compliance</span></div>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-icon"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="9" r="5" stroke="#00C4BA" stroke-width="1.5"/><path d="M4 22c0-5 4-8 9-8s9 3 9 8" stroke="#00C4BA" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="svc-title">Talent Acquisition &amp; Onboarding</div>
+        <div class="svc-text">Access to a ready-to-hire pool of skilled accounting professionals. Recruitment and onboarding aligned to your firm's standards, culture, and technology environment.</div>
+        <div class="svc-tags"><span class="svc-tag">Tax Pros</span><span class="svc-tag">Audit Staff</span><span class="svc-tag">CAS Specialists</span><span class="svc-tag">Managers</span></div>
+      </div>
+      <div class="svc-card reveal">
+        <div class="svc-icon"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="8" width="20" height="15" rx="3" stroke="#00C4BA" stroke-width="1.5"/><path d="M8 8V6a5 5 0 0110 0v2" stroke="#00C4BA" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="svc-title">Technology &amp; Security Infrastructure</div>
+        <div class="svc-text">Hardware and software aligned with your existing systems, security controls configured to your standards, business continuity planning, and site recovery capabilities.</div>
+        <div class="svc-tags"><span class="svc-tag">IT Alignment</span><span class="svc-tag">Data Security</span><span class="svc-tag">BCP &amp; Recovery</span></div>
+      </div>
+      <div class="svc-card reveal d1">
+        <div class="svc-icon"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="3" y="6" width="20" height="14" rx="3" stroke="#00C4BA" stroke-width="1.5"/><path d="M8 20v3M18 20v3M5 23h16" stroke="#00C4BA" stroke-width="1.5" stroke-linecap="round"/><path d="M8 12h10M8 15h6" stroke="#00C4BA" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <div class="svc-title">Workspace &amp; Real Estate</div>
+        <div class="svc-text">Flexible, fully-serviced office solutions across India that mirror your home-office standards. Plug-and-play infrastructure with high-speed internet and professional environments.</div>
+        <div class="svc-tags"><span class="svc-tag">Flexible Offices</span><span class="svc-tag">Plug &amp; Play</span><span class="svc-tag">Full Fit-Out</span></div>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-icon"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 3L4 7v6c0 5 4 9 9 11 5-2 9-6 9-11V7L13 3Z" stroke="#00C4BA" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 13l3 3 5-5" stroke="#00C4BA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="svc-title">HR, Finance &amp; Operations Management</div>
+        <div class="svc-text">Ongoing HR administration, performance management, payroll, bookkeeping, statutory filings, and virtual CFO support — so your India operation runs smoothly without consuming your bandwidth.</div>
+        <div class="svc-tags"><span class="svc-tag">HR Admin</span><span class="svc-tag">Payroll</span><span class="svc-tag">Virtual CFO</span><span class="svc-tag">Performance Mgmt</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OFFSHORE WORK ══ -->
+<section class="offshore-sec">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <div class="section-tag reveal">Scope of Work</div>
+      <h2 class="section-title section-center reveal">The Functions Your India Team<br/>Can <span class="accent">Own from Day One.</span></h2>
+      <p class="section-sub section-center reveal" style="margin-top:1rem;">India produces more than 800,000 accounting graduates annually — credentialed professionals ready to execute complex accounting work to US standards.</p>
+    </div>
+    <div class="offshore-grid">
+      <div class="off-card reveal">
+        <div class="off-head">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="14" rx="2" stroke="#009B93" stroke-width="1.5"/><path d="M5 6h6M5 9h6M5 12h4" stroke="#009B93" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Tax
+        </div>
+        <ul class="off-list">
+          <li>Individual Returns (1040)</li>
+          <li>Business Returns (1120, 1065)</li>
+          <li>Multi-State Returns</li>
+          <li>Workpaper Preparation</li>
+          <li>Tax Research Support</li>
+          <li>Extension Processing</li>
+        </ul>
+      </div>
+      <div class="off-card reveal d1">
+        <div class="off-head">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2L3 4v5c0 3 2.5 5.5 5 6.5 2.5-1 5-3.5 5-6.5V4L8 2Z" stroke="#009B93" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Audit &amp; Assurance
+        </div>
+        <ul class="off-list">
+          <li>Audit Testing &amp; Procedures</li>
+          <li>Workpaper Documentation</li>
+          <li>Statistical Sampling</li>
+          <li>Confirmations</li>
+          <li>Analytical Procedures</li>
+          <li>Engagement Support</li>
+        </ul>
+      </div>
+      <div class="off-card reveal d2">
+        <div class="off-head">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 12L6 7l3 3 2-3 2 5" stroke="#009B93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="1" y="1" width="14" height="14" rx="2" stroke="#009B93" stroke-width="1.5"/></svg>
+          CAS &amp; Advisory
+        </div>
+        <ul class="off-list">
+          <li>Monthly &amp; Year-End Close</li>
+          <li>Financial Reporting</li>
+          <li>Account Reconciliations</li>
+          <li>Management Reporting</li>
+          <li>Cash Flow Modeling</li>
+          <li>Dashboard Preparation</li>
+        </ul>
+      </div>
+      <div class="off-card reveal d3">
+        <div class="off-head">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 14V6l4-4h8v12H2Z" stroke="#009B93" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 2v4H2" stroke="#009B93" stroke-width="1.5"/><path d="M5 10h6M5 12h4" stroke="#009B93" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Accounting
+        </div>
+        <ul class="off-list">
+          <li>Bookkeeping</li>
+          <li>Accounts Payable &amp; Receivable</li>
+          <li>Payroll Processing</li>
+          <li>Bank Reconciliations</li>
+          <li>Financial Statement Prep</li>
+          <li>Fixed Asset Schedules</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESS ══ -->
+<section class="process-sec" id="process">
+  <div class="section-inner">
+    <div class="process-layout">
+      <!-- Steps list -->
+      <div>
+        <div class="section-tag reveal">How We Work</div>
+        <h2 class="section-title reveal">From Strategy to <span class="accent">Fully Operational</span><br/>in 60 Days.</h2>
+        <p class="section-sub reveal" style="margin-bottom:2.5rem;">A dedicated Rene Account Manager oversees every workstream. Your leadership team stays focused on clients and firm growth — we handle everything else.</p>
+        <div class="steps-list">
+          <div class="step-row reveal">
+            <div class="step-bubble">01</div>
+            <div><div class="step-title">Strategy &amp; Operating Model Design</div><div class="step-text">We assess your firm's needs, design the operating model, define roles, and establish governance and KPI frameworks — before any commitment is made.</div></div>
+          </div>
+          <div class="step-row reveal d1">
+            <div class="step-bubble">02</div>
+            <div><div class="step-title">Legal Entity Setup</div><div class="step-text">Company incorporation, statutory registrations, and compliance structure in India — all managed by Rene specialists, structured correctly from day one.</div></div>
+          </div>
+          <div class="step-row reveal d2">
+            <div class="step-bubble">03</div>
+            <div><div class="step-title">Talent Acquisition &amp; Onboarding</div><div class="step-text">We source, screen, and onboard qualified accounting professionals aligned to your culture, technology stack, and technical standards.</div></div>
+          </div>
+          <div class="step-row reveal d3">
+            <div class="step-bubble">04</div>
+            <div><div class="step-title">Infrastructure &amp; Workspace</div><div class="step-text">Office setup, IT environment configured to your standards, security protocols implemented, and systems aligned with your home office.</div></div>
+          </div>
+          <div class="step-row reveal d4">
+            <div class="step-bubble">05</div>
+            <div><div class="step-title">Launch, Operate &amp; Scale</div><div class="step-text">Your team goes live. Rene continues supporting operations, HR, finance, and administration as you scale 3 → 10 → 25 → 100+ people on the same model.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Process illustration -->
+      <div class="reveal d2">
+        <svg viewBox="0 0 380 500" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:380px;">
+          <!-- Timeline spine -->
+          <line x1="60" y1="60" x2="60" y2="450" stroke="#E2E8F0" stroke-width="2"/>
+          <line x1="60" y1="60" x2="60" y2="450" stroke="#009B93" stroke-width="2" stroke-dasharray="6 4" opacity="0.5"/>
+
+          <!-- Step 1 -->
+          <circle cx="60" cy="80" r="20" fill="#009B93"/>
+          <text x="60" y="85" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="800" fill="white">1</text>
+          <rect x="90" y="58" width="270" height="44" rx="8" fill="#F0FAF9" stroke="#009B93" stroke-width="1"/>
+          <text x="106" y="77" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#007A73">Strategy Design</text>
+          <text x="106" y="92" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#475569">Operating model · Roles · KPIs · Governance</text>
+
+          <!-- Step 2 -->
+          <circle cx="60" cy="175" r="20" fill="#009B93"/>
+          <text x="60" y="180" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="800" fill="white">2</text>
+          <rect x="90" y="153" width="270" height="44" rx="8" fill="#F0FAF9" stroke="#009B93" stroke-width="1"/>
+          <text x="106" y="172" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#007A73">Legal Entity Setup</text>
+          <text x="106" y="187" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#475569">Incorporation · Registrations · Compliance</text>
+
+          <!-- Step 3 -->
+          <circle cx="60" cy="270" r="20" fill="#009B93"/>
+          <text x="60" y="275" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="800" fill="white">3</text>
+          <rect x="90" y="248" width="270" height="44" rx="8" fill="#F0FAF9" stroke="#009B93" stroke-width="1"/>
+          <text x="106" y="267" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#007A73">Hire Your Team</text>
+          <text x="106" y="282" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#475569">Recruit · Screen · Onboard · Train</text>
+
+          <!-- Step 4 -->
+          <circle cx="60" cy="355" r="20" fill="#009B93"/>
+          <text x="60" y="360" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="800" fill="white">4</text>
+          <rect x="90" y="333" width="270" height="44" rx="8" fill="#F0FAF9" stroke="#009B93" stroke-width="1"/>
+          <text x="106" y="352" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="#007A73">Infrastructure &amp; Launch</text>
+          <text x="106" y="367" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#475569">Office · IT · Security · Go-live</text>
+
+          <!-- Step 5 (highlighted) -->
+          <circle cx="60" cy="440" r="22" fill="#007A73" stroke="#009B93" stroke-width="2"/>
+          <text x="60" y="445" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="12" font-weight="800" fill="white">5</text>
+          <rect x="90" y="416" width="270" height="48" rx="8" fill="#009B93"/>
+          <text x="106" y="436" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="white">Scale &amp; Grow</text>
+          <text x="106" y="452" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="rgba(255,255,255,0.8)">3 → 10 → 25 → 100+ · Same model, no rebuild</text>
+
+          <!-- 60-day badge -->
+          <rect x="270" y="10" width="100" height="36" rx="18" fill="#0F2137"/>
+          <text x="320" y="27" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="10" font-weight="700" fill="white">60-Day</text>
+          <text x="320" y="40" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#009B93">Go-Live Target</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SECURITY ══ -->
+<section class="security-sec">
+  <div class="section-inner">
+    <div class="sec-grid">
+      <div>
+        <div class="section-tag reveal">Data Security &amp; Governance</div>
+        <h2 class="section-title reveal">Your Clients' Data.<br/><span class="accent">Your Controls. Your Standards.</span></h2>
+        <p style="font-size:0.95rem; color:var(--text-body); line-height:1.8; margin-top:1rem;" class="reveal">Data security is non-negotiable for CPA firms. With OwnOps, your India team operates within your technology environment, your access controls, and your security protocols — not a shared vendor platform.</p>
+        <!-- Security illustration -->
+        <div class="reveal d1" style="margin-top:2rem;">
+          <svg viewBox="0 0 360 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:360px;">
+            <rect x="0" y="0" width="360" height="200" rx="12" fill="white" stroke="#E2E8F0" stroke-width="1"/>
+            <!-- Shield center -->
+            <path d="M180 20 L140 36 v50 c0 28 20 52 40 64 20-12 40-36 40-64 V36 L180 20Z" fill="rgba(0,155,147,0.1)" stroke="#009B93" stroke-width="2"/>
+            <path d="M165 90 l10 10 20-20" stroke="#009B93" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Orbiting labels -->
+            <rect x="14" y="30" width="90" height="30" rx="6" fill="#F0FAF9" stroke="#009B93" stroke-width="1"/>
+            <text x="59" y="48" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8.5" font-weight="700" fill="#007A73">Your Tech Stack</text>
+            <line x1="104" y1="45" x2="140" y2="55" stroke="#009B93" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+
+            <rect x="255" y="30" width="90" height="30" rx="6" fill="#F0FAF9" stroke="#009B93" stroke-width="1"/>
+            <text x="300" y="48" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8.5" font-weight="700" fill="#007A73">Access Controls</text>
+            <line x1="255" y1="45" x2="220" y2="55" stroke="#009B93" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+
+            <rect x="14" y="130" width="90" height="30" rx="6" fill="#F0FAF9" stroke="#009B93" stroke-width="1"/>
+            <text x="59" y="148" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8.5" font-weight="700" fill="#007A73">Your SOPs</text>
+            <line x1="104" y1="145" x2="140" y2="130" stroke="#009B93" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+
+            <rect x="255" y="130" width="90" height="30" rx="6" fill="#F0FAF9" stroke="#009B93" stroke-width="1"/>
+            <text x="300" y="148" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="8.5" font-weight="700" fill="#007A73">BCP &amp; Recovery</text>
+            <line x1="255" y1="145" x2="220" y2="130" stroke="#009B93" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+
+            <text x="180" y="185" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="9" fill="#64748B">100% within your security perimeter</text>
+          </svg>
+        </div>
+      </div>
+      <div class="pillar-list">
+        <div class="pillar-card reveal">
+          <div class="pillar-ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="10" width="16" height="10" rx="3" stroke="#009B93" stroke-width="1.5"/><path d="M7 10V7a4 4 0 018 0v3" stroke="#009B93" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div><div class="pillar-title">Dedicated Access Controls</div><div class="pillar-text">Role-based permissions aligned to your existing IT security policy. No shared credentials, no cross-client data exposure whatsoever.</div></div>
+        </div>
+        <div class="pillar-card reveal d1">
+          <div class="pillar-ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M4 6h14M4 11h14M4 16h10" stroke="#009B93" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+          <div><div class="pillar-title">Documentation &amp; SOP Standards</div><div class="pillar-text">Your firm's review workflows and quality standards are embedded into how the India team operates from the very first day.</div></div>
+        </div>
+        <div class="pillar-card reveal d2">
+          <div class="pillar-ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5 16L9 10l4 4 3-4 3 6" stroke="#009B93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div><div class="pillar-title">Performance &amp; Quality KPIs</div><div class="pillar-text">Firm-defined metrics with full transparency. You set the benchmarks; we help you track and continuously improve against them.</div></div>
+        </div>
+        <div class="pillar-card reveal d3">
+          <div class="pillar-ic"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 3L4 6v7c0 4.5 3 8 7 9.5C15 21 18 17.5 18 13V6L11 3Z" stroke="#009B93" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+          <div><div class="pillar-title">Business Continuity &amp; Recovery</div><div class="pillar-text">End-to-end security infrastructure with BCP and site recovery plans aligned to your firm's risk standards and regulatory obligations.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ IS IT RIGHT FOR YOU ══ -->
+<section class="fit-sec" id="fit">
+  <div class="section-inner">
+    <div class="fit-layout">
+      <div>
+        <div class="section-tag reveal">Is OwnOps™ Right for Your Firm?</div>
+        <h2 class="section-title reveal">Built for Firms <span class="accent">Done Playing Defense</span><br/>on Growth &amp; Profitability.</h2>
+        <p class="section-sub reveal" style="margin-bottom:2rem;">OwnOps is not an entry-level offshore experiment. It is a strategic operating model designed for firms with the scale and ambition to build something that compounds in value over time.</p>
+        <ul class="fit-checks">
+          <li class="reveal"><span class="ck-circle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#009B93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Firms with 20+ US employees seeking scalable delivery capacity</li>
+          <li class="reveal d1"><span class="ck-circle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#009B93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Managing Partners tired of US talent market constraints limiting growth</li>
+          <li class="reveal d2"><span class="ck-circle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#009B93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Firms investing in CAS or advisory who need to free senior bandwidth</li>
+          <li class="reveal d1"><span class="ck-circle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#009B93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>CFOs and COOs focused on sustainable, long-term margin structure</li>
+          <li class="reveal d2"><span class="ck-circle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#009B93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Firms with long-term growth plans or M&amp;A positioning objectives</li>
+          <li class="reveal d1"><span class="ck-circle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#009B93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Leaders who want operational control, not escalating vendor dependency</li>
+          <li class="reveal d2"><span class="ck-circle"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#009B93" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Partners who've tried traditional outsourcing and want something fundamentally better</li>
+        </ul>
+      </div>
+      <div class="fit-box reveal d1">
+        <div class="fit-box-title">A Strategic Asset,<br/>Not Another Vendor Relationship.</div>
+        <p>The most successful accounting firms of the next decade won't be those who hired most aggressively in the US. They'll be the ones who built scalable delivery infrastructure while others were still renting it.</p>
+        <p>OwnOps is how you build that infrastructure — with a partner who has done it before, handles the complexity, and is accountable to your firm's outcomes.</p>
+        <div class="fit-stats">
+          <div><div class="fit-stat-num">3→100+</div><div class="fit-stat-lbl">Scalable Team<br/>Size</div></div>
+          <div style="width:1px;background:rgba(255,255,255,0.08)"></div>
+          <div><div class="fit-stat-num">60 Days</div><div class="fit-stat-lbl">Target<br/>Go-Live</div></div>
+          <div style="width:1px;background:rgba(255,255,255,0.08)"></div>
+          <div><div class="fit-stat-num">100%</div><div class="fit-stat-lbl">Exclusively<br/>Yours</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VALUES ══ -->
+<section class="values-sec">
+  <div class="section-inner">
+    <div style="text-align:center;">
+      <div class="section-tag reveal">Our Values</div>
+      <h2 class="section-title section-center reveal">The Principles That Guide<br/>Every Engagement We Undertake.</h2>
+    </div>
+    <div class="values-grid">
+      <div class="val-card reveal">
+        <div class="val-icon">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="26" fill="rgba(0,155,147,0.08)" stroke="#009B93" stroke-width="1.5"/>
+            <path d="M20 30l8 8 12-14" stroke="#009B93" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="val-title">Reliability</div>
+        <div class="val-text">Consistent, accurate, and timely delivery — every engagement, every time.</div>
+      </div>
+      <div class="val-card reveal d1">
+        <div class="val-icon">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="26" fill="rgba(0,155,147,0.08)" stroke="#009B93" stroke-width="1.5"/>
+            <path d="M30 18L22 24v10l8 8 8-8V24L30 18Z" stroke="#009B93" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="val-title">Ethics</div>
+        <div class="val-text">Integrity, confidentiality, and accountability in every relationship we build.</div>
+      </div>
+      <div class="val-card reveal d2">
+        <div class="val-icon">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="26" fill="rgba(0,155,147,0.08)" stroke="#009B93" stroke-width="1.5"/>
+            <circle cx="30" cy="24" r="6" stroke="#009B93" stroke-width="2"/>
+            <path d="M18 42c0-7 5-11 12-11s12 4 12 11" stroke="#009B93" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="val-title">Nurture</div>
+        <div class="val-text">Empowering people and partnerships to grow beyond what they imagined possible.</div>
+      </div>
+      <div class="val-card reveal d3">
+        <div class="val-icon">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="26" fill="rgba(0,155,147,0.08)" stroke="#009B93" stroke-width="1.5"/>
+            <path d="M30 16l3.5 7 7.5 1-5.5 5.5 1.5 7.5L30 34l-7 3.5 1.5-7.5L19 24.5l7.5-1L30 16Z" stroke="#009B93" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="val-title">Excellence</div>
+        <div class="val-text">Innovation, precision, and continuous improvement in everything we deliver.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta-sec" id="contact">
+  <div class="cta-inner">
+    <div class="section-tag" style="background:rgba(0,155,147,0.2); color:var(--teal-lt); margin-bottom:1.5rem;" class="reveal">Take the First Step</div>
+    <h2 class="reveal">Schedule a Confidential<br/><span class="accent">Strategy Session with Rene.</span></h2>
+    <p class="reveal">Learn whether an OwnOps™ captive offshore team could improve your firm's capacity, profitability, and long-term enterprise value. No commitment. No sales pressure. A candid conversation about whether this model is right for your firm.</p>
+    <div class="cta-form reveal">
+      <input class="cta-input" type="email" placeholder="Your work email address"/>
+      <button class="cta-btn">Book My Call →</button>
+    </div>
+    <p class="cta-alt reveal">Or reach us directly: <a href="mailto:contactus@growwithrene.com">contactus@growwithrene.com</a> &nbsp;·&nbsp; <a href="tel:+919867584684">+91 98675 84684</a></p>
+    <div class="cta-meta">
+      <div class="cta-meta-item reveal"><div class="cta-meta-num">60 Days</div><div class="cta-meta-lbl">Target Go-Live</div></div>
+      <div class="cta-meta-item reveal d1"><div class="cta-meta-num">20+</div><div class="cta-meta-lbl">Years Experience</div></div>
+      <div class="cta-meta-item reveal d2"><div class="cta-meta-num">End-to-End</div><div class="cta-meta-lbl">Fully Managed</div></div>
+      <div class="cta-meta-item reveal d3"><div class="cta-meta-num">100%</div><div class="cta-meta-lbl">Dedicated to You</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">
+    <div class="footer-logo-mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 12L8 3L13 12H3Z" fill="white" opacity="0.9"/><path d="M6 12L8 8L10 12H6Z" fill="white" opacity="0.5"/></svg></div>
+    <span class="footer-logo-text">rene <span>OwnOps™</span></span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="https://growwithrene.com/">growwithrene.com</a></li>
+    <li><a href="https://growwithrene.com/privacy-policy/">Privacy Policy</a></li>
+    <li><a href="https://growwithrene.com/terms-and-conditions/">Terms &amp; Conditions</a></li>
+    <li><a href="https://www.linkedin.com/company/rene-ownops/">LinkedIn</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 ReneV Consultants Pvt Ltd · Bengaluru, India</div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
